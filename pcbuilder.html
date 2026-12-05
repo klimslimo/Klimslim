@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCBUILDER</title>
+    <link rel="stylesheet" href="pcbuilder.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PCBUILDER</div>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#catalog">Комплектующие</a>
+            <a href="#builder">Сборка ПК</a>
+            <a href="#about">О нас</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="main" id="home">
+
+            <div class="text">
+                <p>CREATE YOUR OWN PC</p>
+                <h1>BUILD YOUR<br>PERFECT PC</h1>
+            
+                <a href="#builder"> Начать сборку</a>
+            </div>
+
+            <div class="image">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1000&q=80" alt="Gaming PC">
+            </div>
+
+        </section>
+
+        <section class="catalog" id="catalog">
+
+            <h2>Комплектующие</h2>
+            <p class="info">Всё необходимое для твоего компьютера</p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" alt="Видеокарта">
+                    <h3>Видеокарты</h3>
+                    <p>Мощность для игр и работы</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=600&q=80" alt="Процессор">
+                    <h3>Процессоры</h3>
+                    <p>Основа производительности</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80" alt="Оперативная память">
+                    <h3>Оперативная память</h3>
+                    <p>Быстрая работа компьютера</p>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Материнская плата">
+                    <h3>Материнские платы</h3>
+                    <p>Основа для комплектующих</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="builder" id="builder">
+
+            <h2>Собери свой ПК</h2>
+            <p class="info">Выбери комплектующие и узнай стоимость</p>
+
+            <div class="build-box">
+
+                <div class="options">
+
+                    <label>Процессор</label>
+                    <select id="cpu">
+                        <option value="120">Ryzen 5 5600 — 120 €</option>
+                        <option value="170">Ryzen 7 5700X — 170 €</option>
+                        <option value="190">Ryzen 5 7600 — 190 €</option>
+                    </select>
+
+                    <label>Видеокарта</label>
+                    <select id="gpu">
+                        <option value="300">RTX 4060 — 300 €</option>
+                        <option value="550">RTX 4070 — 550 €</option>
+                        <option value="270">RX 7600 — 270 €</option>
+                    </select>
+
+                    <label>Оперативная память</label>
+                    <select id="ram">
+                        <option value="40">16 GB — 40 €</option>
+                        <option value="65">32 GB — 65 €</option>
+                        <option value="95">32 GB DDR5 — 95 €</option>
+                    </select>
+
+                    <label>Накопитель</label>
+                    <select id="disk">
+                        <option value="70">SSD 1 TB — 70 €</option>
+                        <option value="120">SSD 2 TB — 120 €</option>
+                        <option value="55">HDD 2 TB — 55 €</option>
+                    </select>
+
+                </div>
+
+                <div class="result">
+                    <h3>Твоя сборка</h3>
+                    <p>Общая стоимость:</p>
+                    <h2 id="total">530 €</h2>
+                    <button id="calculate">Рассчитать стоимость</button>
+                </div>
+
+            </div>
+
+            <p class="note">Цены примерные. Совместимость комплектующих не проверяется.</p>
+
+        </section>
+
+        <section class="about" id="about">
+
+            <h2>О проекте</h2>
+
+            <p>
+                PCBUILDER — это сайт, который помогает подобрать
+                комплектующие для персонального компьютера.
+                Здесь можно посмотреть основные детали и собрать
+                собственный компьютер под свой бюджет.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>PCBUILDER © 2026</p>
+        <p>Build your perfect PC</p>
+    </footer>
+
+</body>
+</html>
