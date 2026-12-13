@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Практика: Grid, калькулятор и шахматы</title>
+  <title>Калькулятор и шахматная доска</title>
 
   <style>
     * {
@@ -20,24 +20,21 @@
       margin-top: 40px;
     }
 
-    
-
-    /* 1. Калькулятор */
     .calculator {
-      width: min(360px, 100%);
+      width: 360px;
+      max-width: 100%;
       padding: 12px;
       background: #c5c4d8;
     }
 
     .display {
+      height: 65px;
       display: flex;
-      min-height: 65px;
       align-items: center;
       justify-content: flex-end;
-      overflow: hidden;
       padding: 10px;
       background: #000;
-      color: white;
+      color: #fff;
       font-size: 28px;
     }
 
@@ -54,51 +51,60 @@
       background: #555;
       color: white;
       font-size: 20px;
-      cursor: pointer;
     }
 
-    .keys button:hover {
-      background: #777;
-    }
-
-    .keys .clear {
+    .clear {
       grid-column: span 2;
-      background: #ae3939;
+      background: #ae3939 !important;
     }
 
-    .keys .zero {
+    .zero {
       grid-column: span 2;
     }
 
-    .keys .equals {
+    .equals {
       grid-column: 4;
       grid-row: 4 / span 2;
-      background: #064b6d;
+      background: #064b6d !important;
     }
 
-    /* 2. Шахматная доска */
     .chess {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      width: min(400px, 100%);
+      width: 400px;
+      max-width: 100%;
       aspect-ratio: 1;
       border: 8px solid #d9a878;
       box-shadow: 0 4px 12px #999;
     }
 
     .square {
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: clamp(20px, 6vw, 38px);
     }
 
-    .light { background: #f5f1ec; }
-    .dark  { background: #888; }
+    .square:nth-child(odd) {
+      background: #f5f1ec;
+    }
 
-    @media (max-width: 500px) {
-      .layout {
-        grid-template-rows: 40px 130px 120px 60px;
-      }
+    .square:nth-child(even) {
+      background: #888;
+    }
+
+    .square:nth-child(n+9):nth-child(-n+16),
+    .square:nth-child(n+25):nth-child(-n+32),
+    .square:nth-child(n+41):nth-child(-n+48),
+    .square:nth-child(n+57):nth-child(-n+64) {
+      background: #888;
+    }
+
+    .square:nth-child(n+9):nth-child(-n+16):nth-child(even),
+    .square:nth-child(n+25):nth-child(-n+32):nth-child(even),
+    .square:nth-child(n+41):nth-child(-n+48):nth-child(even),
+    .square:nth-child(n+57):nth-child(-n+64):nth-child(even) {
+      background: #f5f1ec;
     }
   </style>
 </head>
@@ -107,131 +113,44 @@
   <h1>1. Калькулятор</h1>
 
   <section class="calculator">
-    <div class="display" id="display">0</div>
+    <div class="display">0</div>
+
     <div class="keys">
-      <button class="clear" data-action="clear">AC</button>
-      <button data-action="operator" data-value="/">/</button>
-      <button data-action="operator" data-value="*">×</button>
+      <button class="clear">AC</button>
+      <button>/</button>
+      <button>×</button>
 
-      <button data-value="7">7</button>
-      <button data-value="8">8</button>
-      <button data-value="9">9</button>
-      <button data-action="operator" data-value="-">−</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button>−</button>
 
-      <button data-value="4">4</button>
-      <button data-value="5">5</button>
-      <button data-value="6">6</button>
-      <button data-action="operator" data-value="+">+</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>+</button>
 
-      <button data-value="1">1</button>
-      <button data-value="2">2</button>
-      <button data-value="3">3</button>
-      <button class="equals" data-action="equals">=</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equals">=</button>
 
-      <button class="zero" data-value="0">0</button>
-      <button data-action="decimal">.</button>
+      <button class="zero">0</button>
+      <button>.</button>
     </div>
   </section>
 
   <h1>2. Шахматная доска</h1>
 
-  <section class="chess" id="chess"></section>
-
-  <script>
-    // Работа калькулятора
-    const display = document.querySelector("#display");
-    let current = "0";
-    let previous = null;
-    let operator = null;
-    let shouldReset = false;
-
-    function show(value) {
-      display.textContent = value;
-    }
-
-    document.querySelector(".keys").addEventListener("click", (event) => {
-      const button = event.target.closest("button");
-      if (!button) return;
-
-      const { action, value } = button.dataset;
-
-      if (action === "clear") {
-        current = "0";
-        previous = null;
-        operator = null;
-        show(current);
-        return;
-      }
-
-      if (action === "operator") {
-        previous = Number(current);
-        operator = value;
-        shouldReset = true;
-        return;
-      }
-
-      if (action === "decimal") {
-        if (shouldReset) {
-          current = "0";
-          shouldReset = false;
-        }
-        if (!current.includes(".")) current += ".";
-        show(current);
-        return;
-      }
-
-      if (action === "equals") {
-        if (operator === null || previous === null) return;
-
-        const a = previous;
-        const b = Number(current);
-        let result;
-
-        if (operator === "+") result = a + b;
-        if (operator === "-") result = a - b;
-        if (operator === "*") result = a * b;
-        if (operator === "/") result = b === 0 ? "Ошибка" : a / b;
-
-        current = String(result);
-        previous = null;
-        operator = null;
-        shouldReset = true;
-        show(current);
-        return;
-      }
-
-      if (shouldReset) {
-        current = value;
-        shouldReset = false;
-      } else {
-        current = current === "0" ? value : current + value;
-      }
-
-      show(current);
-    });
-
-    // Создание доски и расстановка фигур Unicode
-    const chess = document.querySelector("#chess");
-    const board = [
-      ["♜", "♞", "♝", "♛", "♚", "♝", "♞", "♜"],
-      ["♟", "♟", "♟", "♟", "♟", "♟", "♟", "♟"],
-      ["", "", "", "", "", "", "", ""],
-      ["", "", "", "", "", "", "", ""],
-      ["", "", "", "", "", "", "", ""],
-      ["", "", "", "", "", "", "", ""],
-      ["♙", "♙", "♙", "♙", "♙", "♙", "♙", "♙"],
-      ["♖", "♘", "♗", "♕", "♔", "♗", "♘", "♖"]
-    ];
-
-    board.forEach((row, rowIndex) => {
-      row.forEach((piece, columnIndex) => {
-        const square = document.createElement("div");
-        square.className =
-          "square " + ((rowIndex + columnIndex) % 2 === 0 ? "light" : "dark");
-        square.textContent = piece;
-        chess.appendChild(square);
-      });
-    });
-  </script>
+  <section class="chess">
+    <div class="square">♜</div><div class="square">♞</div><div class="square">♝</div><div class="square">♛</div><div class="square">♚</div><div class="square">♝</div><div class="square">♞</div><div class="square">♜</div>
+    <div class="square">♟</div><div class="square">♟</div><div class="square">♟</div><div class="square">♟</div><div class="square">♟</div><div class="square">♟</div><div class="square">♟</div><div class="square">♟</div>
+    <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    <div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div><div class="square"></div>
+    <div class="square">♙</div><div class="square">♙</div><div class="square">♙</div><div class="square">♙</div><div class="square">♙</div><div class="square">♙</div><div class="square">♙</div><div class="square">♙</div>
+    <div class="square">♖</div><div class="square">♘</div><div class="square">♗</div><div class="square">♕</div><div class="square">♔</div><div class="square">♗</div><div class="square">♘</div><div class="square">♖</div>
+  </section>
 </body>
 </html>
